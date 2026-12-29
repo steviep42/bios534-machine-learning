@@ -1,0 +1,13 @@
+.ipynb_checkpoints/
+.DS_Store
+*.pt
+__pycache__/
+*.swp*
+.*.swp*
+
+# Created when notebooks run (downloads and reports), not course material
+data/MNIST/
+data/FashionMNIST/
+data/cifar-10-*
+data/*.mat
+output.html

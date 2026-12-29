@@ -1,0 +1,38 @@
+# BIOS 534 main environment (all lectures except nlp.ipynb)
+# Create with:   conda env create -f environment.yml
+# Activate with: conda activate bios534
+# See INSTALL.md for step-by-step instructions.
+#
+# conda supplies only Python and pip; every package comes from pip.
+# PyTorch is distributed only through pip now, and on macOS its pip wheel bundles
+# its own OpenMP runtime. Mixing it with conda-forge numpy/scikit-learn loads two
+# OpenMP runtimes and `import torch` crashes ("OMP: Error #15"). Installing the
+# whole stack from pip avoids that.
+#
+# Tested Dec 2026 on macOS (Apple Silicon): Python 3.12, torch 2.16, scikit-learn 1.10.
+name: bios534
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+    - numpy
+    - pandas
+    - scipy
+    - scikit-learn>=1.6
+    - matplotlib
+    - seaborn
+    - statsmodels
+    - xgboost
+    - imbalanced-learn>=0.14   # CH_7 (SMOTE); 0.13 and older break with scikit-learn 1.7+
+    - mlxtend                  # BIAS_Variance_Tradeoff
+    - ydata-profiling>=4.18    # CH_7, CH_11 (profile reports)
+    - setuptools<81            # ydata-profiling still imports pkg_resources (removed in setuptools 81)
+    - xlrd                     # CH_0 (reads superstore.xls)
+    - requests
+    - jupyterlab
+    - ipykernel
+    - ipywidgets              # progress bars in notebooks
+    - torch                    # torch_regression, CNN, nn_from_scratch
+    - torchvision
