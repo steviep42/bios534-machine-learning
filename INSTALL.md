@@ -92,8 +92,8 @@ JupyterLab opens in your browser. Notebooks use the `bios534` environment by def
 For `nlp.ipynb` and `protein_language_models.ipynb`, open the notebook and choose
 **Kernel → Change Kernel… → Python (bios534-nlp)**.
 
-Always start Jupyter from inside the course folder. The notebooks read files from
-`data/` and `images/` relative to that folder.
+> **Always start Jupyter from inside the course folder.** The notebooks read files
+> from `data/` and `images/` relative to that folder.
 
 ---
 
