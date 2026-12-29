@@ -12,5 +12,3 @@ data/cifar-10-*
 data/*.mat
 output.html
 
-# Installed by tools/ when regenerating INSTALL.docx
-tools/node_modules/

@@ -1,5 +1,7 @@
 # Installing Python for BIOS 534
 
+*Machine Learning · Rollins School of Public Health, Emory University*
+
 The course uses two conda environments, built from files in this folder:
 
 | Environment | File | Used for |
@@ -20,7 +22,7 @@ when pip's PyTorch is mixed with conda's scientific packages (see Troubleshootin
 
 Miniforge is a small installer for conda that uses conda-forge by default.
 
-**macOS**
+### macOS
 
 1. Open **Terminal**.
 2. Run:
@@ -32,7 +34,7 @@ Miniforge is a small installer for conda that uses conda-forge by default.
    location, and answer `yes` when asked to initialize conda.
 4. **Close Terminal and open a new one.** Your prompt should now start with `(base)`.
 
-**Windows**
+### Windows
 
 1. Download `Miniforge3-Windows-x86_64.exe` from
    <https://github.com/conda-forge/miniforge/releases/latest>.
@@ -40,7 +42,7 @@ Miniforge is a small installer for conda that uses conda-forge by default.
 3. From the Start menu open **Miniforge Prompt**. Use this prompt (not the regular
    Command Prompt or PowerShell) for every command below.
 
-**Check it worked**
+### Check it worked
 
 ```bash
 conda --version
@@ -119,43 +121,51 @@ conda env create -f environment.yml
 
 ## Troubleshooting
 
-**`conda: command not found` (macOS)**
+### `conda: command not found` (macOS)
+
 Open a new terminal window. If it still fails, run `~/miniforge3/bin/conda init`
 and open a new terminal.
 
-**`EnvironmentFileNotFound`**
+### `EnvironmentFileNotFound`
+
 You're not in the course folder. `cd` into the folder that contains `environment.yml`.
 
-**`CondaValueError: prefix already exists`**
+### `CondaValueError: prefix already exists`
+
 You already have an environment with that name. Update it instead
 (`conda env update -f environment.yml --prune`) or remove it first (see above).
 
-**A notebook can't find `data/...` or a picture doesn't show**
+### A notebook can't find `data/...` or a picture doesn't show
+
 Jupyter was started outside the course folder. Quit it, `cd` into `bios_534`, and
 start it again.
 
-**`ImportError: cannot import name '_is_pandas_df'` when importing `imblearn` (CH_7)**
+### `ImportError: cannot import name '_is_pandas_df'` when importing `imblearn` (CH_7)
+
 Your imbalanced-learn is older than your scikit-learn. Fix:
 ```bash
 conda activate bios534
 python -m pip install "imbalanced-learn>=0.14"
 ```
 
-**`ProfileReport` fails with `'float' object has no attribute 'ndim'` (CH_7, CH_11)**
+### `ProfileReport` fails with `'float' object has no attribute 'ndim'` (CH_7, CH_11)
+
 Your ydata-profiling is too old for your numpy/scipy. Fix:
 ```bash
 conda activate bios534
 python -m pip install "ydata-profiling>=4.18"
 ```
 
-**`ModuleNotFoundError: No module named 'pkg_resources'` (CH_7, CH_11)**
+### `ModuleNotFoundError: No module named 'pkg_resources'` (CH_7, CH_11)
+
 ydata-profiling still uses a piece of `setuptools` that newer versions removed. Fix:
 ```bash
 conda activate bios534
 python -m pip install "setuptools<81"
 ```
 
-**`OMP: Error #15: Initializing libomp.dylib, but found libomp.dylib already initialized` (Mac)**
+### `OMP: Error #15: Initializing libomp.dylib, but found libomp.dylib already initialized` (Mac)
+
 PyTorch from pip was installed into an environment whose other packages came from
 conda. Each brings its own copy of the OpenMP library and they collide. Don't fix this
 with `KMP_DUPLICATE_LIB_OK=TRUE`, which can give wrong results. Instead rebuild the
@@ -166,7 +176,8 @@ conda env remove -n bios534
 conda env create -f environment.yml
 ```
 
-**Installing an extra package**
+### Installing an extra package
+
 Use pip inside the activated environment, not `conda install`:
 ```bash
 conda activate bios534
